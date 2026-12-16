@@ -136,3 +136,23 @@ a { color: inherit; text-decoration: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 @media (max-width: 1050px) { .lead-form { grid-template-columns: repeat(2,minmax(0,1fr)); } .lead-notes { grid-column: span 2; } }
 @media (max-width: 720px) { .lead-form { grid-template-columns: 1fr; } .lead-notes { grid-column: span 1; } .lead-submit { justify-content: stretch; } .lead-submit button { width: 100%; } }
+
+.finance-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: -4px; }
+.finance-value { font-size: 19px; line-height: 1.35; overflow-wrap: anywhere; }
+.dashboard-list { display: flex; flex-direction: column; gap: 15px; }
+.pipeline-row { display: flex; flex-direction: column; gap: 7px; }
+.pipeline-label { display: flex; justify-content: space-between; align-items: center; color: #475467; font-size: 11px; }
+.pipeline-label span { display: inline-flex; align-items: center; gap: 8px; }
+.pipeline-label i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.pipeline-track { width: 100%; height: 7px; background: #f0f1f5; border-radius: 99px; overflow: hidden; }
+.pipeline-track span { display: block; height: 100%; border-radius: inherit; min-width: 0; }
+.task-preview { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #f0f1f4; }
+.task-preview:last-child { border-bottom: 0; padding-bottom: 0; }
+.task-preview div { min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.task-preview strong { font-size: 11px; color: var(--foreground); }
+.task-preview span { color: #98a2b3; font-size: 10px; line-height: 1.5; }
+.task-preview em { flex: 0 0 auto; font-style: normal; text-transform: capitalize; color: #667085; background: #f2f4f7; border-radius: 99px; padding: 4px 8px; font-size: 9px; }
+.task-preview em.high, .task-preview em.urgent { color: #b42318; background: #fff1f0; }
+.task-preview em.low { color: #027a48; background: #ecfdf3; }
+.activity-panel { margin-top: 17px; min-height: 0; }
+@media (max-width: 720px) { .finance-metrics { grid-template-columns: 1fr; } .finance-value { font-size: 17px; } }
