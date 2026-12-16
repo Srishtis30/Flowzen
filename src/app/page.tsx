@@ -1,10 +1,18 @@
+import { redirect } from "next/navigation";
 import { AppShell } from "@/components/app-shell";
+import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 
 const metrics = ["Active leads", "Open opportunities", "Active projects", "Pending follow-ups"];
 
-export default function DashboardPage() {
+export default async function DashboardPage() {
   const configured = isSupabaseConfigured();
+
+  if (configured) {
+    const supabase = await createClient();
+    const { data, error } = await supabase.auth.getClaims();
+    if (error || !data?.claims) redirect("/login");
+  }
 
   return (
     <AppShell active="/" breadcrumb="Overview">
