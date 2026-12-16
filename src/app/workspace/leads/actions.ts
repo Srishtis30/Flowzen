@@ -107,5 +107,5 @@ export async function convertLead(formData: FormData) {
   revalidatePath("/workspace/leads");
   revalidatePath("/workspace/accounts");
   revalidatePath("/");
-  return accountId;
+  return;
 }
