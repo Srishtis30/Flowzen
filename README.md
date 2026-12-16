@@ -20,10 +20,11 @@ Flowzen is a business development CRM being built as a clean, production-oriente
 1. Clone this repository.
 2. Install dependencies: `npm install`.
 3. Copy `.env.example` to `.env.local`.
-4. Add the Supabase project URL and publishable key to `.env.local`.
-5. Start the development server: `npm run dev`.
+4. Start the development server: `npm run dev`.
 
-The app intentionally shows empty states instead of fabricated CRM data. Authentication and live data require valid Supabase credentials.
+The example environment file is already configured with the Flowzen project URL and its Supabase publishable key. Publishable keys are intended for public client use; never put a Supabase secret/service-role key or Gemini API key in a `NEXT_PUBLIC_*` variable or commit credentials to Git.
+
+The app intentionally shows empty states instead of fabricated CRM data. Protected CRM pages redirect to sign-in when Supabase is configured. Create the initial administrator account from the Supabase Dashboard; public self-registration is not enabled.
 
 ## Environment variables
 
@@ -32,8 +33,6 @@ The app intentionally shows empty states instead of fabricated CRM data. Authent
 | `NEXT_PUBLIC_SUPABASE_URL` | Browser-safe | Supabase project URL |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Browser-safe | Supabase publishable key |
 | `GEMINI_API_KEY` | Server only | AI features in a later milestone |
-
-Never put a Supabase secret/service-role key or Gemini API key in a `NEXT_PUBLIC_*` variable or commit credentials to Git.
 
 ## Milestones
 
@@ -48,4 +47,4 @@ Never put a Supabase secret/service-role key or Gemini API key in a `NEXT_PUBLIC
 
 ## Current status
 
-Milestone 1 scaffold is in progress. Supabase project binding and database changes are intentionally pending confirmation; no schema has been created or modified.
+Milestone 1 foundation is committed. Flowzen is bound to its dedicated Supabase project. The database is currently empty; schema creation and RLS policies will be delivered in Milestone 2.
