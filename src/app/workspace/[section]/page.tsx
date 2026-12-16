@@ -1,5 +1,7 @@
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { AppShell } from "@/components/app-shell";
+import { createClient } from "@/lib/supabase/server";
+import { isSupabaseConfigured } from "@/lib/supabase/config";
 
 const sections: Record<string, { title: string; description: string }> = {
   leads: { title: "Leads", description: "Capture, qualify and move opportunities through your sales pipeline." },
@@ -15,6 +17,12 @@ export default async function WorkspaceSectionPage({ params }: { params: Promise
   const { section } = await params;
   const content = sections[section];
   if (!content) notFound();
+
+  if (isSupabaseConfigured()) {
+    const supabase = await createClient();
+    const { data, error } = await supabase.auth.getClaims();
+    if (error || !data?.claims) redirect("/login");
+  }
 
   return (
     <AppShell active={`/workspace/${section}`} breadcrumb={content.title}>
