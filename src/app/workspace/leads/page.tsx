@@ -1,6 +1,6 @@
 import { AppShell } from "@/components/app-shell";
 import { createClient } from "@/lib/supabase/server";
-import { createLead, deleteLead, updateLeadStage } from "./actions";
+import { createLead, deleteLead, updateLeadStage, convertLead } from "./actions";
 
 type Stage = { id: string; name: string; color: string; sort_order: number };
 type Lead = {
@@ -75,10 +75,10 @@ export default async function LeadsPage() {
           ) : (
             <div className="table-scroll"><table className="lead-table"><thead><tr><th>Company / Contact</th><th>Stage</th><th>Source</th><th>Est. value</th><th>Created</th><th>Actions</th></tr></thead><tbody>
               {leads.map((lead) => <tr key={lead.id}>
-                <td><strong>{lead.company_name}</strong><span>{lead.contact_name || "No contact"}{lead.email ? ` · ${lead.email}` : ""}</span></td>
+                <td><strong><a href={`/workspace/leads/${lead.id}`}>{lead.company_name}</a></strong><span>{lead.contact_name || "No contact"}{lead.email ? ` · ${lead.email}` : ""}</span></td>
                 <td><form action={updateLeadStage} className="stage-form"><input type="hidden" name="lead_id" value={lead.id} /><select name="stage_id" defaultValue={lead.stage_id ?? ""} aria-label={`Stage for ${lead.company_name}`}><option value="" disabled>Unassigned</option>{stages.map((stage) => <option key={stage.id} value={stage.id}>{stage.name}</option>)}</select><button type="submit" className="small-action">Save</button></form><span className="sr-only">{lead.stage_id ? stageById.get(lead.stage_id) : "Unassigned"}</span></td>
                 <td>{lead.source || "—"}</td><td>{formatMoney(lead.estimated_value, lead.currency)}</td><td>{new Date(lead.created_at).toLocaleDateString("en-IN")}</td>
-                <td><form action={deleteLead}><input type="hidden" name="lead_id" value={lead.id} /><button type="submit" className="delete-action" aria-label={`Delete ${lead.company_name}`}>Delete</button></form></td>
+                <td><div className="row-actions">{lead.status !== "converted" && lead.status !== "lost" && <form action={convertLead}><input type="hidden" name="lead_id" value={lead.id}/><button type="submit" className="small-action">Convert</button></form>}<form action={deleteLead}><input type="hidden" name="lead_id" value={lead.id} /><button type="submit" className="delete-action" aria-label={`Delete ${lead.company_name}`}>Delete</button></form></div></td>
               </tr>)}
             </tbody></table></div>
           )}
