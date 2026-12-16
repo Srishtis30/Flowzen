@@ -94,3 +94,18 @@ export async function deleteLead(formData: FormData) {
   revalidatePath("/workspace/leads");
   revalidatePath("/");
 }
+
+export async function convertLead(formData: FormData) {
+  const leadId = String(formData.get("lead_id") ?? "").trim();
+  if (!leadId) throw new Error("Lead ID is required.");
+  const { supabase, workspaceId } = await getWorkspaceContext();
+  const { data: lead, error: leadError } = await supabase.from("leads").select("id,status").eq("id", leadId).eq("workspace_id", workspaceId).single();
+  if (leadError || !lead) throw new Error("Lead was not found in this workspace.");
+  if (lead.status === "lost") throw new Error("Lost leads cannot be converted.");
+  const { data: accountId, error } = await supabase.rpc("convert_lead_to_account", { target_lead: leadId });
+  if (error || !accountId) throw new Error(error?.message ?? "Lead conversion could not be completed.");
+  revalidatePath("/workspace/leads");
+  revalidatePath("/workspace/accounts");
+  revalidatePath("/");
+  return accountId;
+}
