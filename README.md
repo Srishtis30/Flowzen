@@ -47,4 +47,8 @@ The app intentionally shows empty states instead of fabricated CRM data. Protect
 
 ## Current status
 
-Milestone 1 foundation is committed. Flowzen is bound to its dedicated Supabase project. The database is currently empty; schema creation and RLS policies will be delivered in Milestone 2.
+Milestone 1 foundation is committed. The first Milestone 2 database implementation is live in the dedicated Flowzen Supabase project: workspace ownership and membership, profiles, configurable pipeline stages, leads and activity history, accounts and contacts, projects, tasks, document metadata, invoices, payments, and audit records. RLS is enabled on every application table. A private membership-checking layer protects workspace-scoped records, and private document storage is provisioned.
+
+The signed-in owner account was provisioned with a Flowzen workspace and seven default pipeline stages. The Leads workspace now supports creating leads, assigning pipeline stages, listing live records, and deleting leads. No demo records are seeded.
+
+Remaining work: full account/contact/project/task/document/finance workflows, lead detail and conversion UX, dashboard/reporting, AI features, import/export, complete automated tests, local build verification, and deployment. Do not treat the application as production-ready until those items are completed and tested.
