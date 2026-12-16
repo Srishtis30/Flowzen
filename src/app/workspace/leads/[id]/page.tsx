@@ -12,14 +12,13 @@ export default async function LeadDetailPage({params}:{params:Promise<{id:string
  const {data:member}=await supabase.from("workspace_members").select("workspace_id").eq("user_id",userId).limit(1).single();
  if(!member?.workspace_id)notFound();
  const workspaceId=member.workspace_id as string;
- const [leadResult,activityResult,stageResult]=await Promise.all([
+ const [leadResult,activityResult]=await Promise.all([
   supabase.from("leads").select("id,company_name,contact_name,email,phone,website,industry,source,notes,estimated_value,currency,status,next_follow_up_at,created_at,converted_account_id,stage_id").eq("id",id).eq("workspace_id",workspaceId).maybeSingle(),
-  supabase.from("lead_activities").select("id,activity_type,subject,body,occurred_at").eq("lead_id",id).eq("workspace_id",workspaceId).order("occurred_at",{ascending:false}),
-  supabase.from("pipeline_stages").select("name").eq("id",(await supabase.from("leads").select("stage_id").eq("id",id).eq("workspace_id",workspaceId).maybeSingle()).data?.stage_id ?? "").maybeSingle()
+  supabase.from("lead_activities").select("id,activity_type,subject,body,occurred_at").eq("lead_id",id).eq("workspace_id",workspaceId).order("occurred_at",{ascending:false})
  ]);
  if(leadResult.error || !leadResult.data)notFound();
  const lead=leadResult.data as Lead; const activities=(activityResult.data??[]) as Activity[];
- const money=lead.estimated_value===null?"Not set":new Intl.NumberFormat("en-IN",{style:"currency",currency:lead.currency,maximumFractionDigits:2}).format(lead.estimated_value);
+ const money=lead.estimated_value===null?"Not set":(()=>{try{return new Intl.NumberFormat("en-IN",{style:"currency",currency:lead.currency,maximumFractionDigits:2}).format(lead.estimated_value as number)}catch{return `${lead.currency} ${lead.estimated_value}`}})();
  const date=(v:string)=>new Intl.DateTimeFormat("en-IN",{dateStyle:"medium",timeStyle:"short"}).format(new Date(v));
  return <AppShell active="/workspace/leads" breadcrumb="Lead profile"><div className="content">
   <div className="page-heading"><div><div className="eyebrow">Lead profile</div><h1 className="page-title">{lead.company_name}</h1><p className="page-subtitle">{lead.contact_name||"No primary contact"} · Added {date(lead.created_at)}</p></div><div className="row-actions"><Link className="small-action" href="/workspace/leads">Back to leads</Link>{lead.converted_account_id?<Link className="primary-button" href="/workspace/accounts">View accounts</Link>:lead.status!=="lost"?<form action={convertLead}><input type="hidden" name="lead_id" value={lead.id}/><button className="primary-button" type="submit">Convert to account</button></form>:null}</div></div>
